@@ -79,3 +79,12 @@ The server starts on `http://localhost:8080`.
 
 ## Postman Collection
 Import `postman/DevConnect.postman_collection.json` into Postman to test all endpoints, including negative checks (unknown IDs, duplicate email/phone/member conflicts, and non-matching skills).
+
+---
+
+## Checks Performed
+- Ran `.\mvnw.cmd test` against local PostgreSQL `devconnectB`: Spring context and Hibernate schema initialization passed (`1/1` test).
+- Verified Developer endpoints end-to-end (`POST`, duplicate `409`, `GET` all, `GET /{id}`, unknown `404`, skill search match & empty `[]`, `PUT`, and `PATCH` preserving untouched fields).
+- Verified Project endpoints end-to-end (`POST`, duplicate member `409`, unknown owner `404`, `GET` all, `GET /{id}`, unknown `404`, skill search match & empty `[]`, projects by developer ID, `PUT`, and `PATCH` preserving untouched fields).
+- Restarted the Spring Boot server and re-queried `GET /api/v1/developers/1` and `GET /api/v1/projects/1` to confirm persistence in PostgreSQL.
+- Verified no hardcoded database passwords remain in `application.properties` or committed files.
